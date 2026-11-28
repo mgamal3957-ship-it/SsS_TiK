@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاولها - تحميل فيديوهات تيك توك بدون علامة مائية</title>
+<meta name="description" content="حمل أي فيديو من تيك توك بدون علامة مائية مجاناً وبجودة عالية. فقط الصق الرابط واضغط تنزيل.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial}
+body{background:#f8f9fa;color:#222}
+header{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-size:24px;font-weight:900;color:#6c5ce7}
+.logo span{color:#00b894}
+nav a{margin:0 8px;text-decoration:none;color:#333;font-weight:700;font-size:14px;cursor:pointer}
+.hero{background:linear-gradient(135deg,#6c5ce7,#00b894);color:#fff;text-align:center;padding:45px 20px 35px}
+.hero h1{font-size:28px;margin-bottom:10px}
+.hero p{opacity:.9}
+.box{background:#fff;max-width:650px;margin:-20px auto 20px;padding:22px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.box input{width:100%;padding:15px;border:2px solid #eee;border-radius:12px;font-size:16px;outline:none;text-align:left;direction:ltr}
+.box input:focus{border-color:#6c5ce7}
+.box button{width:100%;margin-top:12px;padding:15px;border:none;border-radius:12px;background:#6c5ce7;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+.box button:hover{background:#5a4bd1}
+#result{display:none;text-align:center;margin-top:15px}
+#result video{width:100%;max-width:350px;border-radius:14px;background:#000}
+#result a{display:block;margin-top:12px;background:#00b894;color:#fff;padding:13px;border-radius:12px;text-decoration:none;font-weight:800}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:800px;margin:20px auto;padding:0 15px}
+.card{background:#fff;padding:18px;border-radius:14px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.card b{display:block;margin-bottom:5px}
+.articles{max-width:800px;margin:20px auto;padding:0 15px}
+.articles h2{margin-bottom:12px}
+.art{background:#fff;padding:18px;border-radius:14px;margin-bottom:12px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.art h3{font-size:17px;margin-bottom:6px;color:#6c5ce7}
+.art p{font-size:14px;color:#666;line-height:1.7}
+footer{background:#222;color:#fff;text-align:center;padding:25px 15px;margin-top:25px;line-height:2}
+footer a{color:#fff;margin:0 8px;text-decoration:none;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;overflow:auto}
+.modal-content{background:#fff;margin:5% auto;padding:25px;border-radius:16px;max-width:700px;line-height:1.9}
+.modal-content h2{margin-bottom:10px;color:#6c5ce7}
+.close{float:left;font-size:26px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">حاولها <span>Hawelha</span></div>
+<nav>
+<a onclick="openPage('about')">من نحن</a>
+<a onclick="openPage('privacy')">الخصوصية</a>
+<a onclick="openPage('contact')">اتصل بنا</a>
+<a onclick="openPage('terms')">الشروط</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>تحميل فيديوهات تيك توك بدون علامة مائية</h1>
+<p>الصق رابط الفيديو واضغط تنزيل، هيجيلك الفيديو نضيف بجودة عالية</p>
+</div>
+
+<div class="box">
+<input id="link" type="text" placeholder="ادخل رابط فيديو تيك توك هنا...  https://www.tiktok.com/@...">
+<button onclick="downloadVideo()">⬇ تنزيل الآن</button>
+<p id="msg" style="text-align:center;margin-top:10px;color:#e17055;font-weight:700"></p>
+<div id="result">
+<video id="vid" controls playsinline></video>
+<a id="dlBtn" href="#" download>تحميل الفيديو بدون علامة مائية</a>
+<p id="author" style="margin-top:10px;font-weight:700"></p>
+</div>
+</div>
+
+<div class="features">
+<div class="card"><b>⚡ سريع جداً</b>تنزيل في ثواني بدون انتظار</div>
+<div class="card"><b>✨ بدون علامة مائية</b>فيديو نضيف تماماً</div>
+<div class="card"><b>📱 يشتغل على الموبايل</b>من غير أي برامج</div>
+<div class="card"><b>💯 مجاني 100%</b>بدون تسجيل دخول</div>
+</div>
+
+<div class="articles">
+<h2>📝 مقالات تهمك</h2>
+<div class="art" onclick="openPage('art1')"><h3>كيف تحمل فيديو تيك توك بدون علامة مائية؟</h3><p>شرح سهل بالخطوات للموبايل والكمبيوتر...</p></div>
+<div class="art" onclick="openPage('art2')"><h3>أفضل 5 طرق لحفظ فيديوهات تيك توك بجودة عالية</h3><p>اعرف الفرق بين الجودة العادية والـ HD...</p></div>
+<div class="art" onclick="openPage('art3')"><h3>هل تحميل فيديوهات تيك توك قانوني؟</h3><p>امتى يبقى قانوني وامتى يبقى ممنوع...</p></div>
+<div class="art" onclick="openPage('art4')"><h3>كيف تعيد نشر فيديو تيك توك بدون مشاكل؟</h3><p>نصائح مهمة قبل ما تنشر أي فيديو...</p></div>
+<div class="art" onclick="openPage('art5')"><h3>ليه الفيديو بييجي بعلامة مائية؟</h3><p>وازاي تتخلص منها بطريقة صحيحة...</p></div>
+</div>
+
+<footer>
+<p>© 2026 SsS TiK- جميع الحقوق محفوظة</p>
+<a onclick="openPage('about')">من نحن</a> | <a onclick="openPage('privacy')">سياسة الخصوصية</a> | <a onclick="openPage('contact')">اتصل بنا</a> | <a onclick="openPage('terms')">الشروط والأحكام</a>
+<p>تواصل معنا: mz.berens@gmail.com</p>
+</footer>
+
+<div id="modal" class="modal"><div class="modal-content"><span class="close" onclick="closeModal()">×</span><div id="pageContent"></div></div></div>
+
+<script>
+const pages = {
+about: `<h2>من نحن</h2><p>موقع حاولها هو موقع مجاني لتحميل فيديوهات تيك توك بدون علامة مائية، هدفنا تسهيل حفظ الفيديوهات بجودة عالية وبسرعة من أي جهاز.</p>`,
+privacy: `<h2>سياسة الخصوصية</h2><p>نحن لا نخزن أي فيديوهات أو روابط على خوادمنا. يتم معالجة الرابط لحظياً فقط لتحميل الفيديو. نستخدم إعلانات جوجل أدسنس لتحسين الخدمة.</p>`,
+contact: `<h2>اتصل بنا</h2><p>لو عندك أي مشكلة أو استفسار راسلنا على:</p><p><b>mz.berens@gmail.com</b></p>`,
+terms: `<h2>الشروط والأحكام</h2><p>الموقع يقدم الأدوات "كما هي" بدون أي ضمان. يمنع استخدام الموقع لتحميل محتوى محمي بحقوق ملكية بغرض إعادة بيعه. المستخدم مسؤول عن استخدام الفيديوهات بشكل قانوني.</p>`,
+art1: `<h2>كيف تحمل فيديو تيك توك بدون علامة مائية؟</h2><p>1- افتح تيك توك وانسخ رابط الفيديو<br>2- الصقه في الخانة اللي فوق<br>3- اضغط تنزيل الآن<br>4- استنى ثواني وحمل الفيديو نضيف</p>`,
+art2: `<h2>أفضل 5 طرق لحفظ فيديوهات تيك توك بجودة عالية</h2><p>استخدم دايماً الرابط الأصلي، اتأكد ان النت عندك قوي، وحمل من المتصفح مش من تطبيقات مجهولة.</p>`,
+art3: `<h2>هل تحميل فيديو تيك توك قانوني؟</h2><p>التحميل للاستخدام الشخصي مسموح، لكن إعادة النشر بدون إذن صاحب الفيديو ممكن يعملك مشكلة. دايماً اذكر صاحب الفيديو الأصلي.</p>`,
+art4: `<h2>كيف تعيد نشر فيديو تيك توك بدون مشاكل؟</h2><p>اطلب إذن صاحب الفيديو، أو عدل عليه وأضف تعليقك وصوتك عشان يبقى محتوى جديد.</p>`,
+art5: `<h2>ليه الفيديو بييجي بعلامة مائية؟</h2><p>تيك توك بيحط العلامة عشان يحمي حقوق صانع المحتوى ويخلي الناس تعرف مصدر الفيديو الأصلي.</p>`
+};
+
+function openPage(id){
+document.getElementById('pageContent').innerHTML = pages[id] || '';
+document.getElementById('modal').style.display='block';
+}
+function closeModal(){document.getElementById('modal').style.display='none';}
+window.onclick=function(e){if(e.target.id=='modal') closeModal();}
+
+async function downloadVideo(){
+let url = document.getElementById('link').value.trim();
+let msg = document.getElementById('msg');
+if(!url){msg.innerText='حط الرابط الأول'; return;}
+if(!url.includes('tiktok.com')){msg.innerText='ده مش رابط تيك توك، اتأكد منه'; return;}
+msg.innerText='جاري جلب الفيديو... استنى ثواني ⏳';
+try{
+let res = await fetch('https://www.tikwm.com/api/?url='+encodeURIComponent(url));
+let data = await res.json();
+if(data.data && data.data.play){
+document.getElementById('result').style.display='block';
+document.getElementById('vid').src = data.data.play;
+document.getElementById('dlBtn').href = data.data.play;
+document.getElementById('author').innerText = 'صاحب الفيديو: @' + (data.data.author?.unique_id || '');
+msg.innerText='تم ✅ دوس على زرار التحميل تحت الفيديو';
+} else {
+msg.innerText='مش قادر أجيب الفيديو ده، جرب رابط تاني';
+}
+}catch(e){
+msg.innerText='في مشكلة في الاتصال، جرب تاني';
+}
+}
+</script>
+</body>
+</html>
